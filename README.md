@@ -34,6 +34,10 @@ EduManager is a platform designed to assist school administration, teachers, and
 - **Check Current Health Status**: Monitor students' current health details.(TODO)
 - **Add/Modify Health Records**: Update and maintain students' health information.(TODO)
 
+
+## Architecture
+<img width="3910" height="2544" alt="Untitled Diagram-2026-06-16T15-29-01" src="https://github.com/user-attachments/assets/110ef2fd-8174-4467-824f-31b4fba5f492" />
+
     
 ## Technologies Used
 - **Frontend**: React.js, Next.js
