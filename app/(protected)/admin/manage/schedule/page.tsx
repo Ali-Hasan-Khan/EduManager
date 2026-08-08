@@ -4,6 +4,9 @@ import TbodySchedule from "@/components/TbSchedule/body";
 import Ad from "@/components/TbSchedule/btn/ad";
 import { getAllLessons, getAllClassrooms } from "@/data/academy";
 import { PageProps } from "@/types/pagination";
+
+export const dynamic = "force-dynamic";
+
 const ScheduleList = async (props: PageProps) => {
   const [lessons, classrooms] = await Promise.all([
     getAllLessons(),

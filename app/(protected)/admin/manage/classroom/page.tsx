@@ -3,6 +3,9 @@ import { TbheadClassroom } from "@/components/TbClassroom/head";
 import TbodyClassroom from "@/components/TbClassroom/body";
 import Ad from "@/components/TbClassroom/btn/ad";
 import { PageProps } from "@/types/pagination";
+
+export const dynamic = "force-dynamic";
+
 const ClassroomList = async (props: PageProps) => {
   return (
     <div>

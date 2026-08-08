@@ -5,6 +5,9 @@ import TbodyAssignment from "@/components/TbAssignment/body";
 import Ad from "@/components/TbAssignment/btn/ad";
 import { getAllLessons, getAllClassrooms } from "@/data/academy";
 import { PageProps } from "@/types/pagination";
+
+export const dynamic = "force-dynamic";
+
 const AssignmentList = async (props: PageProps) => {
   const [lessons, classrooms] = await Promise.all([
     getAllLessons(),

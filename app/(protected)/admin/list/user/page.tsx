@@ -3,6 +3,9 @@ import { Tbheaduser } from "@/components/TbUser/head";
 import TbodyUser from "@/components/TbUser/body";
 import Ad from "@/components/TbUser/btn/ad";
 import { PageProps } from "@/types/pagination";
+
+export const dynamic = "force-dynamic";
+
 const UserList = async (props: PageProps) => {
   return (
     <div>

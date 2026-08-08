@@ -4,6 +4,9 @@ import TbodyAssignmentTeacher from "@/components/TbAssignmentTeacher/body";
 import Ad from "@/components/TbAssignmentTeacher/btn/ad";
 import { getAllClassrooms } from "@/data/academy";
 import { getLessonbyTeacherId } from "@/data/teacher";
+
+export const dynamic = "force-dynamic";
+
 const UserList = async () => {
   const [classrooms] = await Promise.all([getAllClassrooms()]);
   const { data } = await getLessonbyTeacherId();

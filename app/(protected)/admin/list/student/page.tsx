@@ -2,6 +2,9 @@ import React, { Suspense } from "react";
 import TbodyStudent from "@/components/TbStudent/body";
 import { Tbheadstudent } from "@/components/TbStudent/head";
 import { PageProps } from "@/types/pagination";
+
+export const dynamic = "force-dynamic";
+
 const UserList = async (props: PageProps) => {
   return (
     <div>

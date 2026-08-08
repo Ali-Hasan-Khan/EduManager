@@ -2,6 +2,9 @@ import React, { Suspense } from "react";
 import TbodyTeacher from "@/components/TbTeacher/body";
 import { Tbheadteacher } from "@/components/TbTeacher/head";
 import { PageProps } from "@/types/pagination";
+
+export const dynamic = "force-dynamic";
+
 const TeacherList = async (props: PageProps) => {
   return (
     <div>
