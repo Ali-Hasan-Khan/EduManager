@@ -3,6 +3,8 @@ import { TbheadAttendanceStudent } from "@/components/TbAttendanceStudent/head";
 import TbbodyAttendanceStudent from "@/components/TbAttendanceStudent/body";
 import { getAttendanceByStudentId } from "@/data/attendance";
 
+export const dynamic = "force-dynamic";
+
 const Attendance = async () => {
   const data = await getAttendanceByStudentId();
   // console.log("Attendance data:", data);

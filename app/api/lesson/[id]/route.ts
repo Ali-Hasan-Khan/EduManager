@@ -20,14 +20,15 @@ const LessonSchema = z.object({
 
 export const PATCH = async (
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) => {
   try {
+    const { id } = await params;
     const body: Lessons = await request.json();
     const validatedData = LessonSchema.parse(body);
     const Editlesson = await db.lessons.update({
       where: {
-        id: String(params.id),
+        id: String(id),
       },
       data: {
         name: validatedData.name,
@@ -53,11 +54,12 @@ export const PATCH = async (
 
 export const DELETE = async (
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) => {
+  const { id } = await params;
   const lesson = await db.lessons.delete({
     where: {
-      id: String(params.id),
+      id: String(id),
     },
   });
 

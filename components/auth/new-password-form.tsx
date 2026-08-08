@@ -67,13 +67,14 @@ export const NewPasswordForm = () => {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel className="text-sm font-medium text-navy/70">Password</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       disabled={isPending}
                       placeholder="******"
                       type="password"
+                      className="h-11 rounded-xl border-hairline bg-brand-soft/50 px-4 text-navy placeholder:text-navy/40 shadow-none transition-all duration-200 focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
                     />
                   </FormControl>
                   <FormMessage />
@@ -86,7 +87,7 @@ export const NewPasswordForm = () => {
           <Button
             disabled={isPending}
             type="submit"
-            className="w-full"
+            className="h-12 w-full rounded-full bg-brand text-base font-bold text-white shadow-[0_10px_28px_-10px_rgba(63,132,184,0.7)] transition-all duration-200 hover:scale-[1.02] hover:bg-brand-deep"
           >
             Reset password
           </Button>

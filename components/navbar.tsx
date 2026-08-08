@@ -1,78 +1,125 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { Menu, X, Mail, ArrowRight } from "lucide-react";
 import { LoginButton } from "@/components/auth/login-button";
-import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
+import { Logo } from "@/components/ui/logo";
 
 const navigation = [
-  { name: "Features", href: "/features" },
-  { name: "Pricing", href: "/pricing" },
-  { name: "About", href: "/about" },
-  { name: "Contact", href: "/contact" },
+  { name: "Features", href: "/#features" },
+  { name: "Values", href: "/#values" },
+  { name: "FAQ", href: "/#faq" },
 ];
 
 export function Navbar() {
-  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 w-full border-b border-white/10 bg-black/50 backdrop-blur-lg z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <Image
-              src="/school-management-logo.svg"
-              alt="EduManager Logo"
-              width={40}
-              height={40}
-              className="hover:scale-105 transition-transform duration-300"
-            />
-            <span className="ml-2 text-xl font-bold text-white">EduManager</span>
-          </Link>
+    <header className="fixed inset-x-0 top-0 z-50">
+      <nav className="border-b border-hairline/60 bg-white shadow-[0_1px_5px_rgba(31,31,31,0.2)]">
+        <div className="mx-auto flex h-16 max-w-[1920px] items-center justify-between px-4 sm:px-8">
+          <Logo light={false} />
 
-          {/* Navigation Links - Hidden on mobile */}
-          <div className="hidden md:flex items-center space-x-8">
+          {/* Desktop links */}
+          <div className="hidden items-center gap-8 md:flex">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className={cn(
-                  "text-sm transition-colors duration-300",
-                  pathname === item.href
-                    ? "text-white font-medium"
-                    : "text-gray-300 hover:text-white"
-                )}
+                className="text-[15px] font-bold tracking-[-0.4px] text-navy transition-colors hover:text-brand"
               >
                 {item.name}
               </Link>
             ))}
           </div>
 
-          {/* Auth Buttons */}
-          <div className="flex items-center space-x-4">
-            <LoginButton mode="modal" asChild>
-              <Button 
-                variant="ghost" 
-                size="sm"
-                className="text-gray-300 hover:text-white hover:bg-white/10"
-              >
+          {/* Right side */}
+          <div className="flex items-center gap-3">
+            <LoginButton asChild>
+              <span className="hidden cursor-pointer items-center gap-2 rounded-full border border-hairline px-4 py-2 text-[15px] font-bold tracking-[-0.4px] text-navy transition-colors hover:border-brand hover:text-brand sm:flex">
                 Sign in
-              </Button>
+                <ArrowRight className="h-4 w-4" />
+              </span>
             </LoginButton>
-            <LoginButton mode="modal" asChild>
-              <Button 
-                size="sm"
-                className="bg-primary hover:bg-primary/90 text-white"
-              >
-                Get Started
-              </Button>
-            </LoginButton>
+            <button
+              onClick={() => setOpen(!open)}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white transition-colors hover:bg-brand-deep"
+              aria-label="Toggle menu"
+              aria-expanded={open}
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
         </div>
-      </div>
-    </nav>
+
+        {/* Menu panel */}
+        {open && (
+          <div className="border-t border-hairline/60 bg-white">
+            <div className="mx-auto grid max-w-[1920px] grid-cols-1 gap-10 px-4 py-8 sm:px-8 md:grid-cols-2 md:gap-16">
+              <div>
+                <div className="flex flex-col">
+                  {navigation.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className="border-b border-dashed border-hairline py-4 text-[26px] font-bold tracking-[-1.2px] text-navy transition-colors hover:text-brand"
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <LoginButton asChild>
+                    <span className="flex cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-base font-bold text-white transition-all hover:bg-brand-deep">
+                      Get started free
+                      <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </LoginButton>
+                  <LoginButton asChild>
+                    <span className="flex cursor-pointer items-center justify-center gap-2 rounded-full border border-hairline px-6 py-3 text-base font-bold text-navy transition-colors hover:border-brand hover:text-brand">
+                      Sign in
+                    </span>
+                  </LoginButton>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-center">
+                <p className="text-[15px] font-bold uppercase tracking-[0.12em] text-brand">
+                  Contact
+                </p>
+                <div className="mt-5 flex flex-wrap gap-2.5">
+                  <a
+                    href="mailto:hello@edumanager.alihk.tech"
+                    className="flex items-center gap-2.5 rounded-full border border-hairline px-5 py-2.5 text-[15px] font-bold tracking-[-0.4px] text-navy transition-colors hover:border-brand"
+                  >
+                    <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-brand">
+                      <Mail className="h-[11px] w-[11px] text-white" />
+                    </span>
+                    hello@edumanager.alihk.tech
+                  </a>
+                  <a
+                    href="mailto:hello@edumanager.alihk.tech?subject=Book%20a%20demo"
+                    className="flex items-center gap-2.5 rounded-full border border-hairline px-5 py-2.5 text-[15px] font-bold tracking-[-0.4px] text-navy transition-colors hover:border-brand"
+                  >
+                    <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-brand">
+                      <Mail className="h-[11px] w-[11px] text-white" />
+                    </span>
+                    Book a demo
+                  </a>
+                </div>
+                <p className="mt-8 max-w-[320px] text-[15px] leading-6 text-navy/60">
+                  EduManager, Inc.
+                  <br />
+                  Bengaluru, Karnataka, India
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </nav>
+    </header>
   );
-} 
+}

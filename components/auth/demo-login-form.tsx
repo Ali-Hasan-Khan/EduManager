@@ -19,7 +19,8 @@ import {
   BookOpen,
   Shield,
   Users,
-  School,
+  Info,
+  ArrowRight,
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -57,9 +58,7 @@ export const DemoLoginForm = () => {
       title: "Administrator",
       description: "Full system access with management capabilities",
       icon: Crown,
-      color: "text-primary",
-      bgColor: "bg-primary/10",
-      borderColor: "border-primary/20",
+      gradient: "from-brand to-brand-deep",
       features: [
         "Manage all users",
         "System configuration",
@@ -72,9 +71,7 @@ export const DemoLoginForm = () => {
       title: "Teacher",
       description: "Educator access for class and assignment management",
       icon: GraduationCap,
-      color: "text-primary",
-      bgColor: "bg-primary/10",
-      borderColor: "border-primary/20",
+      gradient: "from-navy to-navy-deep",
       features: ["Manage classes", "Create assignments", "Take attendance"],
       restrictions: ["Limited to demo classes", "Pre-configured schedule"],
     },
@@ -83,9 +80,7 @@ export const DemoLoginForm = () => {
       title: "Student",
       description: "Student portal for viewing classes and assignments",
       icon: BookOpen,
-      color: "text-primary",
-      bgColor: "bg-primary/10",
-      borderColor: "border-primary/20",
+      gradient: "from-navy-deep to-navy",
       features: ["View schedule", "Check assignments", "Track attendance"],
       restrictions: ["Read-only access", "Demo classroom only"],
     },
@@ -95,113 +90,127 @@ export const DemoLoginForm = () => {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     >
-    <div className="space-y-6">
-      <div className="text-center">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-          Try Demo Access
-        </h2>
-        <p className="text-gray-600 dark:text-gray-400">
-          Experience EduManager with different user roles
-        </p>
-      </div>
+      <div className="space-y-5">
+        <div className="text-center">
+          <h2 className="text-[26px] font-bold tracking-[-0.6px] text-navy">
+            Try a live demo
+          </h2>
+          <div className="mx-auto mt-2 h-1 w-12 rounded-full bg-brand" />
+          <p className="mt-3 text-sm text-navy/60">
+            Explore EduManager as any role — instantly, no sign-up needed.
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {demoRoles.map(
-          ({
-            role,
-            title,
-            description,
-            icon: Icon,
-            color,
-            bgColor,
-            borderColor,
-            features,
-            restrictions,
-          }) => (
-            <Card
-              key={role}
-              className={`bg-gray900 border ${borderColor} relative overflow-hidden hover:shadow-lg transition-all duration-300 hover:scale-105`}
-            >
-              <CardHeader className="text-center pb-4">
-                <div
-                  className={`inline-flex items-center justify-center w-12 h-12 rounded-full ${bgColor} ${color} mb-3 border ${borderColor}`}
-                >
-                  <Icon className="h-6 w-6" />
-                </div>
-                <CardTitle className="text-lg text-white">{title}</CardTitle>
-                <CardDescription className="text-sm text-gray-400">
-                  {description}
-                </CardDescription>
-              </CardHeader>
+        <div className="grid grid-cols-1 gap-4">
+          {demoRoles.map(
+            ({
+              role,
+              title,
+              description,
+              icon: Icon,
+              gradient,
+              features,
+              restrictions,
+            }) => (
+              <Card
+                key={role}
+                className="group relative overflow-hidden rounded-3xl border border-hairline bg-brand-soft/40 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-white"
+              >
+                <CardHeader className="flex flex-row items-center gap-4 pb-4">
+                  <div
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${gradient} text-white shadow-[0_8px_20px_-8px_rgba(16,55,96,0.4)]`}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-base font-bold text-navy">
+                      {title}
+                    </CardTitle>
+                    <CardDescription className="mt-0.5 text-xs text-navy/60">
+                      {description}
+                    </CardDescription>
+                  </div>
+                </CardHeader>
 
-              <CardContent className="space-y-4">
-                {/* Features */}
-                <div>
-                  <h4 className="text-sm font-medium text-white mb-2 flex items-center gap-1">
-                    <Shield className="h-3 w-3" />
-                    Features
-                  </h4>
-                  <ul className="text-xs text-gray-400 space-y-1">
-                    {features.map((feature, index) => (
-                      <li key={index} className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 bg-meta-3 rounded-full" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <CardContent className="space-y-4 pb-5">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                      <h4 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-navy/70">
+                        <Shield className="h-3 w-3 text-brand-deep" />
+                        Features
+                      </h4>
+                      <ul className="space-y-1.5">
+                        {features.map((feature, index) => (
+                          <li
+                            key={index}
+                            className="flex items-center gap-2 text-xs text-navy/70"
+                          >
+                            <span className="h-1 w-1 shrink-0 rounded-full bg-brand" />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-navy/50">
+                        <Users className="h-3 w-3 text-navy/50" />
+                        Demo limits
+                      </h4>
+                      <ul className="space-y-1.5">
+                        {restrictions.map((restriction, index) => (
+                          <li
+                            key={index}
+                            className="flex items-center gap-2 text-xs text-navy/50"
+                          >
+                            <span className="h-1 w-1 shrink-0 rounded-full bg-navy/40" />
+                            {restriction}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
 
-                {/* Restrictions */}
-                <div>
-                  <h4 className="text-sm font-medium text-white mb-2 flex items-center gap-1">
-                    <Users className="h-3 w-3" />
-                    Demo Limits
-                  </h4>
-                  <ul className="text-xs text-gray-500 space-y-1">
-                    {restrictions.map((restriction, index) => (
-                      <li key={index} className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 bg-meta-6 rounded-full" />
-                        {restriction}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                  <Button
+                    disabled={isPending}
+                    onClick={() => handleDemoLogin(role)}
+                    className={`h-10 w-full rounded-xl bg-gradient-to-r ${gradient} text-white border-0 transition-all duration-200 hover:opacity-90`}
+                    size="sm"
+                  >
+                    {isPending && pendingRole === role
+                      ? "Signing in..."
+                      : `Login as ${title}`}
+                    {!(isPending && pendingRole === role) && (
+                      <ArrowRight className="ml-2 h-3.5 w-3.5" />
+                    )}
+                  </Button>
+                </CardContent>
+              </Card>
+            )
+          )}
+        </div>
 
-                <Button
-                  disabled={isPending}
-                  onClick={() => handleDemoLogin(role)}
-                  className={`w-full ${color.replace('text-', 'bg-')} hover:opacity-90 text-white border-0`}
-                  size="sm"
-                >
-                  {isPending && pendingRole === role ? "Signing in..." : `Login as ${title}`}
-                </Button>
-              </CardContent>
-            </Card>
-          )
-        )}
-      </div>
+        <FormError message={error} />
+        <FormSuccess message={success} />
 
-      <FormError message={error} />
-      <FormSuccess message={success} />
-
-      {/* Disclaimer */}
-      <div className="bg-meta-6/20 border border-meta-6/30 rounded-lg p-4">
-        <div className="flex items-start gap-3">
-          <School className="h-5 w-5 text-meta-6 mt-0.5" />
-          <div>
-            <h4 className="text-sm font-medium text-meta-6">
-              Demo Environment Notice
-            </h4>
-            <p className="text-xs text-gray-400 mt-1">
-              This is a demonstration environment with limited functionality and
-              sample data. All actions are restricted to demo content only.
-            </p>
+        {/* Disclaimer */}
+        <div className="rounded-xl border border-brand/25 bg-brand-soft/50 p-4">
+          <div className="flex items-start gap-3">
+            <Info className="mt-0.5 h-4.5 w-4.5 shrink-0 text-brand" />
+            <div>
+              <h4 className="text-sm font-medium text-navy">
+                Demo environment notice
+              </h4>
+              <p className="mt-1 text-xs leading-relaxed text-navy/70">
+                This is a demonstration environment with limited functionality
+                and sample data. All actions are restricted to demo content
+                only.
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
     </motion.div>
   );
 };

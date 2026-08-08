@@ -32,7 +32,7 @@ export const LoginButton = ({
         <DialogTrigger asChild={asChild}>
           {children}
         </DialogTrigger>
-        <DialogContent className="p-0 w-auto bg-transparent border-none">
+        <DialogContent className="dark p-0 w-auto bg-transparent border-none">
           <LoginForm />
         </DialogContent>
       </Dialog>

@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
@@ -16,7 +14,7 @@ export const BackButton = ({
   return (
     <Button
       variant="link"
-      className="font-normal w-full"
+      className="font-normal w-full text-navy/60 hover:text-brand"
       size="sm"
       asChild
     >

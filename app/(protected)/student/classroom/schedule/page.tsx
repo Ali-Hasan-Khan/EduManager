@@ -3,6 +3,8 @@ import { TbheadScheduleStudent } from "@/components/TbScheduleStudent/head";
 import { PageProps } from "@/types/pagination";
 import TbodyScheduleStudent from "@/components/TbScheduleStudent/body";
 
+export const dynamic = "force-dynamic";
+
 const Classroom = async (props: PageProps) => {
   return (
     <div>

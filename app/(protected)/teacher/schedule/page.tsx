@@ -2,6 +2,8 @@ import React from "react";
 import { TbheadScheduleTeacher } from "@/components/TbScheduleTeacher/head";
 import TbodyScheduleTeacher from "@/components/TbScheduleTeacher/body";
 
+export const dynamic = "force-dynamic";
+
 const Schedulelist = async () => {
   return (
     <div>

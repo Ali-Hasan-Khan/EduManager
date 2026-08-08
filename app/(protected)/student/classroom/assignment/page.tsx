@@ -11,6 +11,8 @@ import {
   getTeacherNameById,
 } from "@/data/student";
 
+export const dynamic = "force-dynamic";
+
 const UserList = async () => {
   const classroomId = await getClassroomIdByStudentUserId();
 
