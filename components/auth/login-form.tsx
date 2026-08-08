@@ -7,7 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { Eye, EyeOff, Loader2, ArrowLeft } from "lucide-react";
 import { signIn } from "next-auth/react";
 
 import { LoginSchema } from "@/schemas";
@@ -24,6 +24,9 @@ import { CardWrapper } from "@/components/auth/card-wrapper";
 import { Button } from "@/components/ui/button";
 import { FormError } from "@/components/form-error";
 import { FormSuccess } from "@/components/form-success";
+
+const inputClasses =
+  "h-11 rounded-xl border-hairline bg-brand-soft/50 px-4 text-navy placeholder:text-navy/40 shadow-none transition-all duration-200 focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20";
 
 export const LoginForm = () => {
   const searchParams = useSearchParams();
@@ -74,7 +77,7 @@ export const LoginForm = () => {
 
         if (result?.ok) {
           setSuccess("Login successful! Redirecting...");
-          
+
           // Small delay to show success message
           setTimeout(() => {
             // Force a full page reload to ensure session is updated
@@ -92,32 +95,30 @@ export const LoginForm = () => {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     >
-      <CardWrapper
-        headerLabel="Welcome Back"
-        backButtonLabel="Don't have an account?"
-        backButtonHref="/auth/login"
-      >
+      <CardWrapper headerLabel="Welcome back">
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
             <div className="space-y-4">
               <FormField
                 control={form.control}
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-gray-300">Email</FormLabel>
+                    <FormLabel className="text-sm font-medium text-navy/70">
+                      Email
+                    </FormLabel>
                     <FormControl>
                       <Input
                         {...field}
                         disabled={isPending}
-                        placeholder="john.doe@example.com"
+                        placeholder="you@school.edu"
                         type="email"
-                        className="bg-gray-900/50 border-gray-800 text-black placeholder:text-gray-500 focus:border-primary focus:ring-primary"
+                        className={inputClasses}
                       />
                     </FormControl>
-                    <FormMessage className="text-red-500" />
+                    <FormMessage className="text-red-400" />
                   </FormItem>
                 )}
               />
@@ -126,20 +127,22 @@ export const LoginForm = () => {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-gray-300">Password</FormLabel>
+                    <FormLabel className="text-sm font-medium text-navy/70">
+                      Password
+                    </FormLabel>
                     <FormControl>
                       <div className="relative">
                         <Input
                           {...field}
                           disabled={isPending}
-                          placeholder="••••••••"
+                          placeholder="Enter your password"
                           type={showPassword ? "text" : "password"}
-                          className="bg-gray-900/50 border-gray-800 text-black placeholder:text-gray-500 focus:border-primary focus:ring-primary pr-10"
+                          className={`${inputClasses} pr-11`}
                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-300 transition-colors"
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-navy/40 transition-colors hover:text-navy"
                           disabled={isPending}
                         >
                           {showPassword ? (
@@ -155,13 +158,13 @@ export const LoginForm = () => {
                         size="sm"
                         variant="link"
                         asChild
-                        className="px-0 font-normal text-gray-400 hover:text-gray-300"
+                        className="px-0 font-normal text-navy/60 hover:text-brand"
                         disabled={isPending}
                       >
                         <Link href="/auth/reset">Forgot password?</Link>
                       </Button>
                     </div>
-                    <FormMessage className="text-red-500" />
+                    <FormMessage className="text-red-400" />
                   </FormItem>
                 )}
               />
@@ -171,25 +174,26 @@ export const LoginForm = () => {
             <Button
               disabled={isPending}
               type="submit"
-              className="w-full bg-primary hover:bg-primary/90 text-white transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="h-12 w-full rounded-full bg-brand text-base font-bold text-white shadow-[0_10px_28px_-10px_rgba(63,132,184,0.7)] transition-all duration-200 hover:scale-[1.02] hover:bg-brand-deep disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isPending ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                  Signing In...
+                  Signing in...
                 </>
               ) : (
-                "Sign In"
+                "Sign in"
               )}
             </Button>
             <Button
               asChild
               variant="ghost"
-              className="w-full text-gray-400 hover:text-gray-300 hover:bg-gray-900/50 transition-colors duration-300"
+              className="h-10 w-full rounded-full text-navy/60 hover:bg-navy/[0.04] hover:text-navy transition-colors duration-200"
               disabled={isPending}
             >
-              <Link href="/">
-                Back to Home
+              <Link href="/" className="gap-2">
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back to home
               </Link>
             </Button>
           </form>

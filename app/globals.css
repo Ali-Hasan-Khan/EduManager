@@ -1,15 +1,183 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --background: 40 45% 94%;
+    --foreground: 40 7% 17%;
+    --card: 42 50% 96%;
+    --card-foreground: 40 7% 17%;
+    --popover: 42 50% 96%;
+    --popover-foreground: 40 7% 17%;
+    --primary: 18 60% 44%;
+    --primary-foreground: 40 50% 97%;
+    --secondary: 41 40% 88%;
+    --secondary-foreground: 40 10% 22%;
+    --muted: 40 40% 90%;
+    --muted-foreground: 39 8% 45%;
+    --accent: 52 20% 89%;
+    --accent-foreground: 90 13% 33%;
+    --destructive: 8 70% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 30% 84%;
+    --input: 40 30% 80%;
+    --ring: 18 60% 44%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 40 12% 10%;
+    --foreground: 40 20% 92%;
+    --card: 40 10% 12%;
+    --card-foreground: 40 20% 92%;
+    --popover: 40 10% 11%;
+    --popover-foreground: 40 20% 92%;
+    --primary: 18 55% 52%;
+    --primary-foreground: 40 45% 96%;
+    --secondary: 40 10% 16%;
+    --secondary-foreground: 40 15% 88%;
+    --muted: 40 10% 16%;
+    --muted-foreground: 40 8% 62%;
+    --accent: 40 12% 18%;
+    --accent-foreground: 40 20% 90%;
+    --destructive: 8 60% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 10% 20%;
+    --input: 40 8% 24%;
+    --ring: 18 55% 52%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
   body {
-    @apply relative z-1 bg-whiten font-satoshi text-base font-normal text-body;
+    @apply relative z-1 bg-whiten font-satoshi text-base font-normal text-body antialiased;
+    overflow-x: clip;
+  }
+
+  /* Lenis smooth scroll */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  /* Respect users who prefer reduced motion (WCAG) */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer components {
+  /* ---- Landing & auth page helpers ---- */
+
+  /* Subtle dot grid used on the marketing pages (warm ink) */
+  .bg-dots {
+    background-image: radial-gradient(
+      rgb(46 44 40 / 0.1) 1px,
+      transparent 1px
+    );
+    background-size: 28px 28px;
+  }
+
+  /* Fine line grid with a soft radial fade (warm ink) */
+  .bg-grid-fade {
+    background-image: linear-gradient(
+        to right,
+        rgb(46 44 40 / 0.05) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgb(46 44 40 / 0.05) 1px,
+        transparent 1px
+      );
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 70% 65% at 50% 0%,
+      black 35%,
+      transparent 78%
+    );
+    mask-image: radial-gradient(
+      ellipse 70% 65% at 50% 0%,
+      black 35%,
+      transparent 78%
+    );
+  }
+
+  /* Fine line grid without a mask (for panels) */
+  .bg-grid-panel {
+    background-image: linear-gradient(
+        to right,
+        rgb(46 44 40 / 0.05) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgb(46 44 40 / 0.05) 1px,
+        transparent 1px
+      );
+    background-size: 40px 40px;
+  }
+
+  /* Fine line grid for dark/terracotta panels */
+  .bg-grid-cream {
+    background-image: linear-gradient(
+        to right,
+        rgb(251 248 241 / 0.07) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgb(251 248 241 / 0.07) 1px,
+        transparent 1px
+      );
+    background-size: 44px 44px;
+  }
+
+  /* Film-grain noise overlay */
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Fine warm paper grain (saturated-out noise for light surfaces) */
+  .bg-washi {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  /* Soft vertical scrollbar for nav panels */
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
 
 @layer utilities {
@@ -35,6 +203,12 @@
 }
 
 /* third-party libraries CSS */
+
+@keyframes wave-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
 
 .tableCheckbox:checked ~ div span {
   @apply opacity-100;

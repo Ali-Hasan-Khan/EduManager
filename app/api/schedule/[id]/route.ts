@@ -12,14 +12,15 @@ const prisma = new PrismaClient();
 
 export const PATCH = async (
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) => {
   try {
+    const { id } = await params;
     const body: Schedule = await request.json();
     const validatedData = ScheduleSchema.parse(body);
     const EditSchedule = await prisma.schedule.update({
       where: {
-        id: String(params.id),
+        id: String(id),
       },
       data: {
         day: new Date(validatedData.day),
@@ -48,11 +49,12 @@ export const PATCH = async (
 
 export const DELETE = async (
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) => {
+  const { id } = await params;
   const lesson = await prisma.schedule.delete({
     where: {
-      id: String(params.id),
+      id: String(id),
     },
   });
 

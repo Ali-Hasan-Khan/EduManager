@@ -1,77 +1,131 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { LoginButton } from "@/components/auth/login-button";
-import Link from "next/link";
-import Image from 'next/image';
-import { ArrowRight } from "lucide-react";
+import { Check, Mail, Phone } from "lucide-react";
+import { CtaPill } from "@/components/home/cta-pill";
+
+const services = [
+  "Student records",
+  "Scheduling",
+  "Attendance",
+  "Grades",
+  "Analytics",
+];
+
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+};
 
 export function HeroSection() {
-
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-screen pt-0 lg:pt-16 pb-8 px-4 sm:px-6 lg:px-8">
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 to-black/80 z-10" />
-      <div className="relative z-20 w-full max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          {/* Left Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col gap-6 text-white order-2 lg:order-1"
+    <section className="bg-white">
+      <div className="mx-auto w-[95%] max-w-[1100px] pb-4 pt-32 text-center sm:pt-36 lg:pt-44">
+        {/* Headline */}
+        <motion.h1
+          {...fadeUp}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="mx-auto max-w-[900px] text-[36px] font-bold leading-[112%] tracking-[-1.4px] text-navy sm:text-[44px] lg:text-[62px] lg:tracking-[-2.4px]"
+        >
+          Calm software for{" "}
+          <span className="text-brand">thoughtful schools.</span>
+        </motion.h1>
+
+        {/* Description */}
+        <motion.p
+          {...fadeUp}
+          transition={{ duration: 0.6, delay: 0.08, ease: "easeOut" }}
+          className="mx-auto mt-6 max-w-[680px] text-[16px] font-bold leading-6 tracking-[-0.7px] text-navy sm:text-[18px]"
+        >
+          Student records, timetables, attendance and grades — together in one
+          quiet platform. Your team spends less time on admin, more time
+          teaching.
+        </motion.p>
+
+        {/* Services overview pills */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.18 }}
+          className="mx-auto mt-10 flex max-w-[760px] flex-wrap justify-center gap-[3px]"
+        >
+          {services.map((service, i) => (
+            <motion.span
+              key={service}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.2 + i * 0.05 }}
+              className="flex items-center gap-[5px] rounded-full bg-navy py-2.5 pl-2.5 pr-4 text-[13px] font-bold tracking-[-0.3px] text-white sm:text-[15px]"
+            >
+              <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-brand">
+                <Check className="h-3 w-3 text-white" strokeWidth={3.5} />
+              </span>
+              {service}
+            </motion.span>
+          ))}
+        </motion.div>
+
+        {/* Big CTA */}
+        <motion.div
+          {...fadeUp}
+          transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
+          className="mt-10 flex justify-center"
+        >
+          <CtaPill className="h-[72px] min-w-[200px] px-10 text-[20px] sm:h-[104px] sm:px-14 sm:text-[22px]">
+            Get started free
+          </CtaPill>
+        </motion.div>
+
+        {/* Contact pills */}
+        <motion.div
+          {...fadeUp}
+          transition={{ duration: 0.6, delay: 0.5, ease: "easeOut" }}
+          className="mt-14 flex flex-wrap justify-center gap-2.5"
+        >
+          <a
+            href="mailto:hello@edumanager.alihk.tech"
+            className="flex cursor-pointer items-center gap-2.5 rounded-full border border-hairline px-5 py-2.5 text-[15px] font-bold tracking-[-0.4px] text-navy transition-colors hover:border-brand sm:text-[16px]"
           >
-            <div className="hidden lg:flex lg:justify-start">
-              <Link href="/">
-                <Image
-                  width={200}
-                  height={150}
-                  src="/school-management-logo.svg"
-                  alt="Logo"
-                  priority
-                  className="w-32 h-24 sm:w-40 sm:h-30 md:w-48 md:h-36 lg:w-52 lg:h-40 hover:scale-105 transition-transform duration-300"
-                />
-              </Link>
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center lg:text-left leading-tight">
-              Transform Your School Management
-            </h1>
-
-            <p className="text-base sm:text-lg text-gray-300 text-center lg:text-left leading-relaxed max-w-lg lg:max-w-none mx-auto lg:mx-0">
-              Streamline operations, enhance communication, and empower your educational institution with our comprehensive management system.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start w-full sm:w-auto">
-              <LoginButton asChild>
-                <Button
-                  size="lg"
-                  className="bg-primary hover:bg-primary/90 text-white flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 text-base"
-                >
-                  Sign in
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </LoginButton>
-            </div>
-          </motion.div>
-
-          {/* Right Content - Dashboard Preview */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="relative w-full h-[280px] sm:h-[320px] md:h-[380px] lg:h-[420px] border-4 sm:border-6 lg:border-8 border-slate-700 rounded-lg order-1 lg:order-2"
+            <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-brand">
+              <Mail className="h-[11px] w-[11px] text-white" />
+            </span>
+            hello@edumanager.alihk.tech
+          </a>
+          <a
+            href="mailto:hello@edumanager.alihk.tech?subject=Book%20a%20demo"
+            className="flex cursor-pointer items-center gap-2.5 rounded-full border border-hairline px-5 py-2.5 text-[15px] font-bold tracking-[-0.4px] text-navy transition-colors hover:border-brand sm:text-[16px]"
           >
-            <Image
-              src="/light-dark-dashboard.png"
-              alt="Dashboard Preview"
-              fill
-              className="object-contain rounded-md shadow-2xl"
-              priority
-            />
-          </motion.div>
-        </div>
+            <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-brand">
+              <Phone className="h-[11px] w-[11px] text-white" />
+            </span>
+            Book a demo
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
+            </span>
+          </a>
+        </motion.div>
       </div>
-    </div>
+
+      {/* Hero image */}
+      <motion.div
+        initial={{ opacity: 0, y: 32 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
+        className="mt-12 w-full bg-brand-soft/60"
+      >
+        <div className="mx-auto aspect-[16/9] w-full max-w-[1440px]">
+          <Image
+            src="/light-dashboard.png"
+            alt="EduManager dashboard"
+            width={1440}
+            height={900}
+            priority
+            className="h-full w-full object-contain"
+          />
+        </div>
+      </motion.div>
+    </section>
   );
-} 
+}

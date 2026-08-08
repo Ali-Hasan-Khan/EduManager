@@ -30,9 +30,10 @@ const prisma = new PrismaClient();
 
 export const PATCH = async (
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) => {
   try {
+    const { id } = await params;
     const body: User = await request.json();
     const validatedData = UserSchema.parse(body);
 
@@ -40,7 +41,7 @@ export const PATCH = async (
       const existingUser = await prisma.user.findUnique({
         where: { email: validatedData.email },
       });
-      if (existingUser && existingUser.id !== params.id) {
+      if (existingUser && existingUser.id !== id) {
         return NextResponse.json(
           { error: "Email already exists" },
           { status: 400 }
@@ -50,7 +51,7 @@ export const PATCH = async (
 
     const user = await prisma.user.update({
       where: {
-        id: String(params.id),
+        id: String(id),
       },
       data: {
         name: validatedData.name,
@@ -60,7 +61,7 @@ export const PATCH = async (
         teacher: {
           update: {
             where: {
-              userId: String(params.id), // Specify the teacher to update based on user ID
+              userId: String(id), // Specify the teacher to update based on user ID
             },
             data: {
               name: body.name, // Update the teacher's name
@@ -70,7 +71,7 @@ export const PATCH = async (
         student: {
           update: {
             where: {
-              userId: String(params.id), // Specify the teacher to update based on user ID
+              userId: String(id), // Specify the teacher to update based on user ID
             },
             data: {
               name: body.name, // Update the teacher's name
@@ -135,11 +136,12 @@ export const PATCH = async (
 
 export const DELETE = async (
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) => {
+  const { id } = await params;
   const user = await prisma.user.delete({
     where: {
-      id: String(params.id),
+      id: String(id),
     },
   });
 

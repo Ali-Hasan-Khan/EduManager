@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { TbheadSchedule } from "@/components/TbSchedule/head";
 import TbodySchedule from "@/components/TbSchedule/body";
 import Ad from "@/components/TbSchedule/btn/ad";
@@ -16,11 +16,28 @@ const ScheduleList = async (props: PageProps) => {
           <Ad lessons={lessons} classrooms={classrooms} />
           <table className="w-full table-auto">
             <TbheadSchedule />
-            <TbodySchedule {...props} />
+            <Suspense fallback={<TbodyFallback />}>
+              <TbodySchedule {...props} />
+            </Suspense>
           </table>
         </div>
       </div>
     </div>
+  );
+};
+
+const TbodyFallback = () => {
+  return (
+    <tbody>
+      <tr>
+        <td colSpan={5} className="px-6 py-20 text-center">
+          <div className="flex justify-center items-center gap-2 text-gray-400">
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600" />
+            <span className="text-sm">Loading schedules...</span>
+          </div>
+        </td>
+      </tr>
+    </tbody>
   );
 };
 
