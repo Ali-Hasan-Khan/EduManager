@@ -79,9 +79,12 @@ export const ResetForm = () => {
           <Button
             disabled={isPending}
             type="submit"
-            className="h-12 w-full rounded-full bg-brand text-base font-bold text-white shadow-[0_10px_28px_-10px_rgba(63,132,184,0.7)] transition-all duration-200 hover:scale-[1.02] hover:bg-brand-deep"
+            className="group relative h-12 w-full overflow-hidden rounded-full bg-brand text-base font-bold text-white transition-all duration-200 hover:scale-[1.03] hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Send reset email
+            <span className="pointer-events-none absolute inset-0 scale-0 rounded-full bg-white/25 transition-transform duration-500 ease-out group-hover:scale-[2.2]" />
+            <span className="relative z-10 inline-flex items-center">
+              Send reset email
+            </span>
           </Button>
         </form>
       </Form>

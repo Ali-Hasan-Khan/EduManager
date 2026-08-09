@@ -7,7 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Eye, EyeOff, Loader2, ArrowLeft } from "lucide-react";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { signIn } from "next-auth/react";
 
 import { LoginSchema } from "@/schemas";
@@ -99,7 +99,7 @@ export const LoginForm = () => {
     >
       <CardWrapper headerLabel="Welcome back">
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-4">
               <FormField
                 control={form.control}
@@ -174,27 +174,19 @@ export const LoginForm = () => {
             <Button
               disabled={isPending}
               type="submit"
-              className="h-12 w-full rounded-full bg-brand text-base font-bold text-white shadow-[0_10px_28px_-10px_rgba(63,132,184,0.7)] transition-all duration-200 hover:scale-[1.02] hover:bg-brand-deep disabled:opacity-50 disabled:cursor-not-allowed"
+              className="group relative h-12 w-full overflow-hidden rounded-full bg-brand text-base font-bold text-white transition-all duration-200 hover:scale-[1.03] hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {isPending ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                  Signing in...
-                </>
-              ) : (
-                "Sign in"
-              )}
-            </Button>
-            <Button
-              asChild
-              variant="ghost"
-              className="h-10 w-full rounded-full text-navy/60 hover:bg-navy/[0.04] hover:text-navy transition-colors duration-200"
-              disabled={isPending}
-            >
-              <Link href="/" className="gap-2">
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Back to home
-              </Link>
+              <span className="pointer-events-none absolute inset-0 scale-0 rounded-full bg-white/25 transition-transform duration-500 ease-out group-hover:scale-[2.2]" />
+              <span className="relative z-10 inline-flex items-center justify-center">
+                {isPending ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                    Signing in...
+                  </>
+                ) : (
+                  "Sign in"
+                )}
+              </span>
             </Button>
           </form>
         </Form>

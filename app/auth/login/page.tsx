@@ -26,13 +26,13 @@ const LoginPage = () => {
         </TabsList>
       </div>
 
-      <TabsContent value="login" className="mt-6">
+      <TabsContent value="login" className="mt-4">
         <Suspense fallback={<div className="flex justify-center items-center p-8 text-zinc-500">Loading...</div>}>
           <LoginForm />
         </Suspense>
       </TabsContent>
 
-      <TabsContent value="demo" className="mt-6">
+      <TabsContent value="demo" className="mt-4">
         <DemoLoginForm />
       </TabsContent>
     </Tabs>

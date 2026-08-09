@@ -23,9 +23,9 @@ export const CardWrapper = ({
   backButtonHref,
 }: CardWrapperProps) => {
   return (
-    <Card className="relative w-full max-w-md mx-auto overflow-hidden rounded-[28px] border border-hairline bg-white shadow-[0_24px_80px_-24px_rgba(16,55,96,0.25)]">
+    <Card className="relative w-full max-w-md mx-auto overflow-hidden rounded-[28px] border border-hairline bg-white">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-navy via-brand to-brand-deep" />
-      <CardHeader className="text-center pb-6 pt-10">
+      <CardHeader className="text-center pb-4 pt-8">
         <Header label={headerLabel} />
       </CardHeader>
       <CardContent className="px-8 pb-4">{children}</CardContent>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -24,23 +25,18 @@ export function Logo({
     >
       <span
         className={cn(
-          "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-[0_4px_12px_-4px_rgba(2,107,178,0.5)]",
+          "flex h-9 w-9 shrink-0 items-center justify-center",
           markClassName
         )}
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="h-[18px] w-[18px]"
-          aria-hidden="true"
-        >
-          <path d="M22 10 12 5 2 10l10 5 10-5z" />
-          <path d="M6 12.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-3.5" />
-        </svg>
+        <Image
+          src={light ? "/edumanager-mark-white.svg" : "/edumanager-mark.svg"}
+          alt="EduManager"
+          width={36}
+          height={36}
+          className="h-9 w-9"
+          priority
+        />
       </span>
       {showText && (
         <span
